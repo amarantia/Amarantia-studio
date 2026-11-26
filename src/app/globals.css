@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --carbon: #141414;
+  --porcelain: #f7f5f2;
+  --ivory: #efe9df;
+  --line: #dcd5ca;
+  --muted: #6b665f;
+  --accent: #8c2f39;
+  --background: var(--porcelain);
+  --foreground: var(--carbon);
+  --surface: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f0f0f;
+    --foreground: #f2efe9;
+    --surface: #181818;
+    --line: #2b2925;
+    --muted: #9a948a;
+    --accent: #d06a72;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-ivory: var(--ivory);
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; }
+  .eyebrow { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .field {
+    width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 0.75rem;
+    padding: 0.9rem 1rem; font-size: 1rem; outline: none;
+  }
+  .field:focus { border-color: var(--foreground); }
+  .btn-primary {
+    background: var(--foreground); color: var(--background); border-radius: 999px;
+    padding: 0.85rem 1.5rem; font-weight: 500; transition: opacity 0.15s;
+  }
+  .btn-primary:disabled { opacity: 0.4; }
+  .btn-ghost { border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 1.1rem; font-size: 0.9rem; }
+  .card { border: 1px solid var(--line); background: var(--surface); border-radius: 1.25rem; }
+  .tag { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.6rem; }
+  .tag-demo { border-color: var(--accent); color: var(--accent); }
+}
